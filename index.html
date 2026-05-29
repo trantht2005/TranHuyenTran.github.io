@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tran Huyen Tran | Research Scrapbook & Portfolio</title>
+  <meta name="description" content="Personal academic research portfolio of Tran Huyen Tran. Scrapbook theme showcasing research in International Economics. Built with creative funny motion.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Beautiful Google Fonts for Scrapbook Style -->
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Gochi+Hand&family=Permanent+Marker&family=Special+Elite&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Custom Wiggling Sketchy Cursor -->
+  <div id="custom-cursor" class="custom-cursor"></div>
+
+  <!-- Background Desk Splats Container (JS will spawn wobbly doodles here) -->
+  <div id="canvas-doodles"></div>
+
+  <main class="scrapbook-desk">
+    
+    <!-- HEADER SECTION -->
+    <header class="desk-header">
+      <!-- Scrapbook Collage Title spelling "TRAN HUYEN TRAN" -->
+      <h1 class="collage-title" aria-label="Tran Huyen Tran">
+        <span class="collage-letter pink" style="--rotation: -5deg;">T</span>
+        <span class="collage-letter yellow" style="--rotation: 6deg;">R</span>
+        <span class="collage-letter orange" style="--rotation: -3deg;">A</span>
+        <span class="collage-letter blue" style="--rotation: 4deg;">N</span>
+        <span class="space-divider">&nbsp;</span>
+        <span class="collage-letter green" style="--rotation: -7deg;">H</span>
+        <span class="collage-letter pink" style="--rotation: 5deg;">U</span>
+        <span class="collage-letter orange" style="--rotation: -4deg;">Y</span>
+        <span class="collage-letter yellow" style="--rotation: 3deg;">E</span>
+        <span class="collage-letter blue" style="--rotation: -6deg;">N</span>
+        <span class="space-divider">&nbsp;</span>
+        <span class="collage-letter pink" style="--rotation: 4deg;">T</span>
+        <span class="collage-letter orange" style="--rotation: -5deg;">R</span>
+        <span class="collage-letter green" style="--rotation: 6deg;">A</span>
+        <span class="collage-letter yellow" style="--rotation: -3deg;">N</span>
+      </h1>
+      
+      <!-- Sub-label in a piece of taped notebook paper -->
+      <div class="tape-strip hero-subtitle" style="--rotation: -1.5deg;">
+        <span class="handwritten">International Economics Student & Research Enthusiast</span>
+      </div>
+
+      <!-- Contact Info Post-It -->
+      <div class="contact-card sticky-note yellow" style="--rotation: 3deg;">
+        <div class="tape top-center"></div>
+        <h3 class="marker-font">☎ GET IN TOUCH!</h3>
+        <ul class="handwritten contact-list">
+          <li><strong>Email:</strong> <a href="mailto:tran.tht2005@gmail.com">tran.tht2005@gmail.com</a></li>
+          <li><strong>Phone:</strong> <a href="tel:+84857350314">+84 857350314</a></li>
+          <li><strong>Location:</strong> Chua Lang St, Hanoi</li>
+        </ul>
+        <div class="doodle-arrow">✏️</div>
+      </div>
+    </header>
+
+    <!-- HERO & BIO AREA -->
+    <section class="bio-section">
+      <!-- Polaroid Photo Frame containing profile picture -->
+      <div class="polaroid-wrapper" style="--rotation: -4deg;">
+        <div class="polaroid-pin">📌</div>
+        <div class="polaroid">
+          <div class="photo-container">
+            <img src="cfacaa6b-b2f5-4650-ae04-74526e8ff1ae.jfif" alt="Tran Huyen Tran Portrait" id="profile-pic">
+            <div class="photo-overlay"></div>
+          </div>
+          <div class="caption-container">
+            <p class="polaroid-caption">Me presenting at the National Assembly Hall! ✨ (Click me for thoughts!)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Speech Bubble -->
+      <div class="speech-bubble-container" style="--rotation: 4deg;">
+        <div class="speech-bubble" id="speech-bubble">
+          <p class="speech-text handwritten">Hello there! I'm Tran. Welcome to my interactive economics scrapbook desk! Drag the stickers, flip the research files, or click around to leave ink splats!</p>
+          <div class="speech-tail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN SECTIONS GRID -->
+    <div class="grid-layout">
+
+      <!-- LEFT COLUMN: EDUCATION (Ruled Binder Page) -->
+      <section class="grid-item education-section" id="education">
+        <div class="notebook-sheet">
+          <div class="binder-rings">
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+          </div>
+          
+          <div class="notebook-header">
+            <h2 class="marker-font section-title">📂 EDUCATION BINDER</h2>
+            <div class="notebook-date special-elite">Term: 2023 - 2027</div>
+          </div>
+
+          <div class="notebook-content handwritten">
+            <!-- FTU Education -->
+            <div class="edu-block">
+              <div class="edu-pin">📎</div>
+              <h3 class="edu-title">Foreign Trade University (FTU)</h3>
+              <p class="edu-meta special-elite">Hanoi, Vietnam | 2023 - Present (Expected 2027)</p>
+              <h4 class="edu-major">Bachelor of International Economics (High Quality Program)</h4>
+              <ul class="edu-bullets">
+                <li>Received Scholarship for Academic Excellence (2024) 🌟</li>
+                <li>Awarded 2nd & 3rd Prizes in Student Scientific Research Competition (2024 - Present) 🏆</li>
+              </ul>
+              
+              <!-- GPA Sticker -->
+              <div class="sticker gpa-sticker rotated-right">
+                <span class="sticker-label">GPA:</span>
+                <span class="sticker-val">3.8 / 4.0</span>
+                <div class="stars">★★★★★</div>
+              </div>
+            </div>
+
+            <hr class="notebook-divider">
+
+            <!-- High School Education -->
+            <div class="edu-block">
+              <h3 class="edu-title">HNUE High School for Gifted Students</h3>
+              <p class="edu-meta special-elite">Hanoi, Vietnam | 2020 - 2023</p>
+              <ul class="edu-bullets">
+                <li>Received 3rd Prize in Municipal Excellent Student Competition in Literature ✍️</li>
+              </ul>
+              
+              <!-- GPA Sticker -->
+              <div class="sticker high-gpa-sticker rotated-left">
+                <span class="sticker-label">GPA:</span>
+                <span class="sticker-val">9.6 / 10</span>
+                <span class="sticker-badge">LIT CHAMP!</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: SCIENTIFIC RESEARCH & EXPERIENCE (Manila Folders) -->
+      <section class="grid-item research-section" id="research">
+        <h2 class="marker-font section-title text-light" style="transform: rotate(-1.5deg); display: inline-block; margin-bottom: 25px; background: #ff4a3b; padding: 10px 20px; color: white; border-radius: 4px; border: 3px solid #000; box-shadow: 4px 4px 0 #000;">
+          🔬 SCIENTIFIC RESEARCH FILE CABINET
+        </h2>
+        <p class="section-desc special-elite text-light">Click on a research folder tab to inspect our empirical findings and econometric files!</p>
+
+        <!-- Manila Folders Container -->
+        <div class="folders-container">
+
+          <!-- FOLDER 1 -->
+          <div class="manila-folder active" id="folder-1" onclick="selectFolder(1)">
+            <div class="folder-tab pink-tab">
+              <span class="tab-text special-elite">CASE_FILE_01</span>
+            </div>
+            <div class="folder-body">
+              <div class="coffee-stain"></div>
+              <div class="folder-header">
+                <span class="stamp urgent">CONFIDENTIAL</span>
+                <div class="folder-meta special-elite">DATE: 11/2025 - 04/2026 | LEVEL: School Level (FTU)</div>
+              </div>
+              <h3 class="folder-title font-sans">
+                Decoding the Cognitive Mechanism of Feeling Betrayed in Celebrity Endorsement vs. Consumer Boycott
+              </h3>
+              <p class="folder-subtitle special-elite">
+                Original Title: "Giải mã cơ chế nhận thức bị phản bội trong mối quan hệ giữa xác thực người nổi tiếng, ý định tẩy chay và truyền miệng điện tử tiêu cực: Tích hợp thiên kiến ghét bỏ tổn thất trong bối cảnh thất bại sản phẩm"
+              </p>
+              <div class="marker-highlight">Topic Focus: Celebrity endorsement failure, boycott intentions, negative electronic word-of-mouth (eWOM), and loss aversion bias integration.</div>
+              <ul class="folder-bullets handwritten">
+                <li>Conducted exhaustive literature reviews and identified major research gaps in behavioral economics.</li>
+                <li>Designed complex survey questionnaires and collected primary quantitative data from consumers.</li>
+                <li>Assisted with STATA-based quantitative interpretation and developed empirical research findings.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- FOLDER 2 -->
+          <div class="manila-folder" id="folder-2" onclick="selectFolder(2)">
+            <div class="folder-tab orange-tab">
+              <span class="tab-text special-elite">CASE_FILE_02</span>
+            </div>
+            <div class="folder-body">
+              <div class="folder-header">
+                <span class="stamp approved">APPROVED</span>
+                <div class="folder-meta special-elite">DATE: 11/2025 - 04/2026 | LEVEL: Faculty Level (FTU)</div>
+              </div>
+              <h3 class="folder-title font-sans">
+                The Impact of Female Education on Human Development and Household Living Standards: Empirical Evidence from Vietnam
+              </h3>
+              <p class="folder-subtitle special-elite">
+                Original Title: "Tác động của giáo dục dành cho nữ giới đối với phát triển con người và mức sống hộ gia đình: Bằng chứng thực nghiệm tại Việt Nam"
+              </p>
+              <div class="marker-highlight highlight-yellow">Topic Focus: Female education empowerment, microeconomics, and household well-being metrics in Vietnam.</div>
+              <ul class="folder-bullets handwritten">
+                <li>Assisted with econometric topic formulation and key variable selection for regression frameworks.</li>
+                <li>Conducted literature reviews and synthesized complex academic databases to develop theoretical and policy implications.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- FOLDER 3 -->
+          <div class="manila-folder" id="folder-3" onclick="selectFolder(3)">
+            <div class="folder-tab green-tab">
+              <span class="tab-text special-elite">CASE_FILE_03</span>
+            </div>
+            <div class="folder-body">
+              <div class="folder-header">
+                <span class="stamp secret">SECRET</span>
+                <div class="folder-meta special-elite">DATE: 11/2024 - 04/2025 | LEVEL: School Level (FTU)</div>
+              </div>
+              <h3 class="folder-title font-sans">
+                Service Recovery vs. Customer Forgiveness and Re-patronage Intentions in Vietnamese Restaurant Industry
+              </h3>
+              <p class="folder-subtitle special-elite">
+                Original Title: "Tác động của chiến lược phục hồi dịch vụ tới sự tha thứ và ý định tái sử dụng dịch vụ nhà hàng của khách hàng tại việt nam: vai trò điều tiết của xu hướng văn hóa và công bằng cảm nhận"
+              </p>
+              <div class="marker-highlight highlight-cyan">Topic Focus: Restaurant failures, customer service recovery, cultural trends, and perceived justice moderators.</div>
+              <ul class="folder-bullets handwritten">
+                <li>Led topic selection brainstorms and identified key research variables for behavioral models.</li>
+                <li>Conducted systematic literature reviews and identified theoretical gaps in hospitality management.</li>
+                <li>Designed primary survey questionnaires, collected empirical datasets, and assisted with econometric modeling.</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div> <!-- END GRID LAYOUT -->
+
+    <!-- FULL WIDTH SECTION: INTERNATIONAL CONFERENCE (Flyer/Poster) -->
+    <section class="conference-section" id="projects">
+      <div class="tape top-left"></div>
+      <div class="tape top-right"></div>
+      
+      <div class="flyer-container">
+        <div class="push-pin top-center-pin">📍</div>
+        <h2 class="permanent-marker flyer-main-header">📢 INTERNATIONAL CONFERENCE</h2>
+        <div class="flyer-sub special-elite">HANOI, VIETNAM | 10/2025 - 01/2026</div>
+
+        <div class="flyer-content">
+          <div class="flyer-paper-body">
+            <h3 class="flyer-title marker-font">
+              "The Impact of Public Debt Sustainability on Economic Growth from 2012 to 2023: The Mediating Role of Innovation Index in Middle-Income Countries"
+            </h3>
+            
+            <div class="flyer-split">
+              <div class="flyer-block handwritten">
+                <h4>📊 Econometric Contributions:</h4>
+                <ul>
+                  <li>Led all quantitative analysis, gathering panel datasets for global middle-income countries.</li>
+                  <li>Assisted in formulation of macroeconometric dynamic variables and panel regression equations.</li>
+                  <li>Created data visualizations demonstrating mediating effects of technological innovation on debt thresholds.</li>
+                </ul>
+              </div>
+              <div class="flyer-block handwritten">
+                <h4>💡 Findings & Implications:</h4>
+                <ul>
+                  <li>Proven that public debt has an inverted-U shape threshold relationship with growth.</li>
+                  <li>Discovered that higher national innovation scores substantially cushion adverse debt shocks.</li>
+                  <li>Presented academic findings directly to global attendees and economists.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BULLETIN BOARD: SKILLS & INTERESTS (Draggable elements) -->
+    <section class="bulletin-board" id="skills">
+      <div class="bulletin-wood-frame">
+        <div class="bulletin-cork">
+          
+          <div class="board-header">
+            <h2 class="permanent-marker board-title">📌 DYNAMIC RESEARCH BULLETIN BOARD</h2>
+            <p class="board-instructions special-elite">Drag the post-its, pins, and stickers around the board to arrange my desk!</p>
+          </div>
+
+          <!-- DRAGGABLE STICKY NOTES -->
+          
+          <!-- Sticky Note 1: Technical Skills -->
+          <div class="draggable-item sticky-note pink" style="top: 130px; left: 50px; --rotation: -4deg;">
+            <div class="pin">📌</div>
+            <h3 class="marker-font">💻 TECHNICAL SKILLS</h3>
+            <ul class="handwritten bullets">
+              <li>STATA Econometrics</li>
+              <li>Quantitative Modeling</li>
+              <li>Survey Design & Execution</li>
+              <li>Academic Paper Writing</li>
+              <li>Word, Excel & PowerPoint</li>
+            </ul>
+          </div>
+
+          <!-- Sticky Note 2: Languages -->
+          <div class="draggable-item sticky-note yellow" style="top: 140px; left: 340px; --rotation: 3deg;">
+            <div class="tape top-center"></div>
+            <h3 class="marker-font">🗣 LANGUAGES</h3>
+            <div class="handwritten text-center large-text">
+              <p><strong>English</strong></p>
+              <div class="badge green-badge">C1 LEVEL</div>
+              <p style="font-size: 0.9em; margin-top: 10px;">Fluent in academic papers & presentation.</p>
+            </div>
+          </div>
+
+          <!-- Sticky Note 3: Research Interests -->
+          <div class="draggable-item sticky-note green" style="top: 160px; left: 630px; --rotation: -2deg;">
+            <div class="pin">📌</div>
+            <h3 class="marker-font">📈 RESEARCH FOCUS</h3>
+            <ul class="handwritten bullets">
+              <li>Quantitative Economics</li>
+              <li>Behavioral Economics</li>
+              <li>Development Economics</li>
+              <li>Household Well-being</li>
+            </ul>
+          </div>
+
+          <!-- Sticky Note 4: Economics Joke -->
+          <div class="draggable-item sticky-note blue" style="top: 400px; left: 180px; --rotation: 5deg;">
+            <div class="tape top-left"></div>
+            <h3 class="marker-font">💡 THE ECONOMIST LIFE</h3>
+            <p class="handwritten" style="font-size: 1.1em; line-height: 1.4;">
+              "In the long run, we are all dead... but at least we have robust standard errors!" 📈📊
+            </p>
+            <div class="doodle-smile">☺</div>
+          </div>
+
+          <!-- DRAGGABLE STICKERS & DOODLES -->
+          
+          <!-- Sticker 1: Coffee Cup -->
+          <div class="draggable-item sticker-coffee" style="top: 360px; left: 540px; --rotation: 12deg;">
+            <div class="coffee-mug-graphic">☕</div>
+            <span class="special-elite label">RESEARCH FUEL</span>
+          </div>
+
+          <!-- Sticker 2: Arrow -->
+          <div class="draggable-item sticker-arrow" style="top: 80px; left: 600px; --rotation: 25deg;">
+            <div class="arrow-graphic">➔</div>
+          </div>
+
+          <!-- Sticker 3: Star -->
+          <div class="draggable-item sticker-star" style="top: 60px; left: 260px; --rotation: -10deg;">
+            ⭐
+          </div>
+          
+          <!-- Sticker 4: Star 2 -->
+          <div class="draggable-item sticker-star" style="top: 380px; left: 800px; --rotation: 15deg;">
+            🌟
+          </div>
+
+          <!-- Sticker 5: Econometrics graph -->
+          <div class="draggable-item chart-cutout" style="top: 410px; left: 500px; --rotation: -6deg;">
+            <div class="tape top-center"></div>
+            <div class="chart-drawing">
+              <svg width="120" height="80" viewBox="0 0 120 80">
+                <!-- Chalky chart lines -->
+                <path d="M 10 70 L 110 70 M 15 75 L 15 10" stroke="#000" stroke-width="2" />
+                <path d="M 15 60 Q 40 50 65 30 T 110 15" stroke="#ff4a3b" stroke-width="3" fill="none" stroke-dasharray="3" />
+                <circle cx="110" cy="15" r="4" fill="#3b8cff" />
+              </svg>
+            </div>
+            <span class="caption Gochi Hand">r > g</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / DESK EDGE -->
+    <footer class="desk-footer">
+      <div class="footer-divider-line"></div>
+      <div class="footer-content">
+        <span class="signature Gochi Hand">Tran Huyen Tran</span>
+        <span class="divider-dot">•</span>
+        <span class="special-elite">HANOI 2026</span>
+        <span class="divider-dot">•</span>
+        <span class="signature Gochi Hand">Made with Fun and Coffee</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- SVG filters for sketchy hand-drawn effects -->
+  <svg style="display: none;">
+    <defs>
+      <filter id="wiggle-filter-1">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="wiggle-filter-2">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <script src="script.js"></script>
+</body>
+</html>

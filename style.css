@@ -1,0 +1,1173 @@
+/* ==========================================================================
+   TRAN HUYEN TRAN'S RESEARCH SCRAPBOOK - CORE DESIGN SYSTEM
+   ========================================================================== */
+
+/* 1. Global Reset & Theme Variables */
+:root {
+  /* Color Palette - Vibrant neon cards against dark desk */
+  --bg-desk: #0c0c0e;
+  --bg-cardboard: #121214;
+  --paper-ruled: #fbfbf6;
+  --manila-base: #e6c594;
+  --manila-dark: #ccaa78;
+  
+  /* Neon Paper Cut Colors */
+  --neon-pink: #ff5ebc;
+  --neon-pink-dark: #e03ba1;
+  --neon-yellow: #ffd338;
+  --neon-orange: #ff5c38;
+  --neon-blue: #3ba4ff;
+  --neon-green: #3aff8b;
+  --neon-purple: #ab5eff;
+  
+  /* Stationery Assets */
+  --shadow-color: rgba(0, 0, 0, 0.7);
+  --hand-border: 3px solid #000000;
+  
+  /* Fonts */
+  --font-hand: 'Gochi Hand', cursive;
+  --font-caveat: 'Caveat', cursive;
+  --font-marker: 'Permanent Marker', cursive;
+  --font-typewriter: 'Special Elite', monospace;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-desk);
+  color: #1a1a1a;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  position: relative;
+  /* Grainy texture background overlay */
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(20, 20, 25, 0.6) 0%, rgba(10, 10, 12, 0.9) 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+
+/* Custom Sketchy Cursor */
+.custom-cursor {
+  width: 28px;
+  height: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff5c38' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20h9'/%3E%3Cpath d='M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-2px, -2px);
+  filter: drop-shadow(2px 2px 0px #000);
+  display: none; /* Displayed via JS when mouse moves */
+  animation: cursorWiggle 0.3s infinite alternate;
+}
+
+@keyframes cursorWiggle {
+  0% { transform: translate(-2px, -2px) rotate(0deg); }
+  100% { transform: translate(-2px, -2px) rotate(8deg); }
+}
+
+@media (pointer: fine) {
+  body {
+    cursor: none; /* Hide default cursor on desktop with mouse support */
+  }
+  .custom-cursor {
+    display: block;
+  }
+  a, button, [role="button"], .manila-folder, .draggable-item {
+    cursor: none !important;
+  }
+}
+
+/* Base Desk Container */
+.scrapbook-desk {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 40px 20px 100px 20px;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Interactive Ink Splats / Sticker drops */
+#canvas-doodles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.dropped-doodle {
+  position: absolute;
+  font-size: 2rem;
+  pointer-events: none;
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  z-index: 1;
+}
+
+@keyframes popIn {
+  0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(var(--rot)) ; opacity: 0.95; }
+}
+
+/* ==========================================================================
+   2. Header & Title Collage
+   ========================================================================== */
+.desk-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 70px;
+  z-index: 5;
+}
+
+/* Individual Paper-Cut Letters */
+.collage-title {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  user-select: none;
+}
+
+.space-divider {
+  width: 30px;
+}
+
+.collage-letter {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 75px;
+  height: 85px;
+  font-family: var(--font-marker);
+  font-size: 3.5rem;
+  color: #000;
+  background-color: #fff;
+  border: var(--hand-border);
+  box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.95);
+  transform: rotate(var(--rotation));
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s;
+  position: relative;
+}
+
+/* Vary Letter Boundaries (Torn Cardboard look) */
+.collage-letter:nth-child(3n) {
+  border-radius: 12px 3px 15px 5px/4px 15px 5px 12px;
+}
+.collage-letter:nth-child(3n+1) {
+  border-radius: 4px 12px 5px 15px/12px 5px 15px 4px;
+}
+.collage-letter:nth-child(3n+2) {
+  border-radius: 15px 5px 12px 4px/5px 12px 4px 15px;
+}
+
+/* Letter Colors */
+.collage-letter.pink { background-color: var(--neon-pink); color: #fff; }
+.collage-letter.yellow { background-color: var(--neon-yellow); }
+.collage-letter.orange { background-color: var(--neon-orange); color: #fff; }
+.collage-letter.blue { background-color: var(--neon-blue); color: #fff; }
+.collage-letter.green { background-color: var(--neon-green); }
+
+/* Letters wiggles on hover */
+.collage-letter:hover {
+  transform: rotate(calc(var(--rotation) * -2)) scale(1.12);
+  box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.95);
+  z-index: 10;
+}
+
+/* Scotch Tape Effect */
+.tape-strip {
+  background-color: rgba(254, 243, 199, 0.85); /* Semi-translucent pale yellow */
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+  padding: 10px 45px;
+  border-left: 2px dashed rgba(0,0,0,0.15);
+  border-right: 2px dashed rgba(0,0,0,0.15);
+  transform: rotate(var(--rotation));
+  position: relative;
+  z-index: 3;
+  margin-top: 10px;
+}
+
+.tape-strip::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background-color: var(--bg-desk);
+}
+
+.hero-subtitle {
+  font-size: 1.6rem;
+  color: #2b2b2b;
+}
+
+.handwritten {
+  font-family: var(--font-hand);
+}
+
+/* Contact Post-it */
+.contact-card {
+  position: absolute;
+  right: 0px;
+  top: 90px;
+  width: 280px;
+  padding: 25px 20px 20px 20px;
+  z-index: 6;
+  border: var(--hand-border);
+  box-shadow: 6px 6px 0px #000;
+  transition: transform 0.2s ease;
+}
+
+.contact-card:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.contact-list {
+  list-style: none;
+  margin-top: 15px;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.contact-list a {
+  color: #1a1a1a;
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--neon-orange);
+}
+
+.marker-font {
+  font-family: var(--font-marker);
+  letter-spacing: 1px;
+}
+
+.doodle-arrow {
+  position: absolute;
+  bottom: -15px;
+  left: -20px;
+  font-size: 2rem;
+  transform: rotate(-130deg);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   3. Polaroid Profile & Bio Section
+   ========================================================================== */
+.bio-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  margin-bottom: 80px;
+  position: relative;
+}
+
+/* Polaroid Photo Layout */
+.polaroid-wrapper {
+  position: relative;
+  transform: rotate(var(--rotation));
+  z-index: 4;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.polaroid-wrapper:hover {
+  transform: rotate(2deg) scale(1.05);
+}
+
+.polaroid-pin {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.2rem;
+  z-index: 10;
+  filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.3));
+}
+
+.polaroid {
+  background-color: #ffffff;
+  padding: 18px 18px 24px 18px;
+  width: 320px;
+  border: var(--hand-border);
+  box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.95);
+  border-radius: 2px;
+}
+
+.photo-container {
+  width: 100%;
+  height: 310px;
+  overflow: hidden;
+  border: 3px solid #000;
+  position: relative;
+}
+
+.photo-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  filter: contrast(1.03) brightness(1.02);
+}
+
+/* Retro overlay for glossy polaroid effect */
+.photo-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0.05) 100%);
+  pointer-events: none;
+}
+
+.caption-container {
+  padding-top: 15px;
+  text-align: center;
+}
+
+.polaroid-caption {
+  font-family: var(--font-caveat);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #2b2b2b;
+  line-height: 1.2;
+}
+
+/* Interactive Speech Bubble */
+.speech-bubble-container {
+  max-width: 450px;
+  position: relative;
+  transform: rotate(var(--rotation));
+  z-index: 3;
+}
+
+.speech-bubble {
+  background-color: #fff;
+  border: var(--hand-border);
+  border-radius: 25px 25px 25px 5px/25px 25px 25px 25px;
+  padding: 25px 30px;
+  box-shadow: 6px 6px 0px #000;
+  position: relative;
+  animation: bubbleFloat 3s ease-in-out infinite alternate;
+}
+
+.speech-text {
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: #111;
+}
+
+.speech-tail {
+  content: '';
+  position: absolute;
+  bottom: -22px;
+  left: 20px;
+  width: 30px;
+  height: 30px;
+  background-color: #fff;
+  border-left: var(--hand-border);
+  border-bottom: var(--hand-border);
+  transform: rotate(45deg) skew(15deg, 15deg);
+  z-index: -1;
+  box-shadow: -4px 4px 0px #000;
+}
+
+@keyframes bubbleFloat {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-8px); }
+}
+
+/* ==========================================================================
+   4. Grid Scrapbook Layout
+   ========================================================================== */
+.grid-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1.3fr;
+  gap: 40px;
+  margin-bottom: 70px;
+  align-items: start;
+}
+
+@media (max-width: 992px) {
+  .grid-layout {
+    grid-template-columns: 1fr;
+  }
+  .contact-card {
+    position: static;
+    width: 100%;
+    margin-top: 20px;
+  }
+}
+
+/* ==========================================================================
+   5. Ruled School Notebook Sheet (Education)
+   ========================================================================== */
+.notebook-sheet {
+  background-color: var(--paper-ruled);
+  border: var(--hand-border);
+  box-shadow: 10px 10px 0px rgba(0,0,0,0.95);
+  border-radius: 4px 15px 5px 20px/15px 5px 20px 4px;
+  padding: 40px 30px 40px 65px; /* Large left padding for spiral rings */
+  position: relative;
+  min-height: 580px;
+  /* Horizontal line ruling */
+  background-image: 
+    linear-gradient(#ff9ebb 0%, #ff9ebb 100%), /* Margin vertical line */
+    linear-gradient(rgba(0,0,0,0) 96%, #c5e1ff 96%); /* Blue notebook rulings */
+  background-size: 2px 100%, 100% 32px;
+  background-position: 45px 0, 0 8px;
+  background-repeat: no-repeat, repeat;
+}
+
+/* Spiral Binder Rings on Left */
+.binder-rings {
+  position: absolute;
+  left: 12px;
+  top: 40px;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: calc(100% - 80px);
+  pointer-events: none;
+}
+
+.ring {
+  width: 45px;
+  height: 20px;
+  background: linear-gradient(90deg, #555 0%, #999 40%, #eee 60%, #444 100%);
+  border: 1px solid #111;
+  border-radius: 10px;
+  box-shadow: inset 1px 1px 3px rgba(255,255,255,0.4), 2px 2px 4px rgba(0,0,0,0.5);
+  transform: rotate(-10deg);
+  margin-bottom: 25px;
+}
+
+.notebook-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid #ff9ebb;
+  padding-bottom: 12px;
+  margin-bottom: 25px;
+}
+
+.section-title {
+  font-size: 2rem;
+  color: #1a1a1a;
+  transform: rotate(-1deg);
+}
+
+.notebook-date {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.notebook-content {
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.edu-block {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.edu-pin {
+  position: absolute;
+  top: -15px;
+  left: -40px;
+  font-size: 1.8rem;
+  transform: rotate(45deg);
+}
+
+.edu-title {
+  font-family: var(--font-marker);
+  font-size: 1.35rem;
+  color: var(--neon-pink-dark);
+  margin-bottom: 5px;
+}
+
+.edu-meta {
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.edu-major {
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 8px;
+}
+
+.edu-bullets {
+  list-style: none;
+}
+
+.edu-bullets li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 6px;
+}
+
+.edu-bullets li::before {
+  content: '➔';
+  position: absolute;
+  left: 0;
+  color: var(--neon-orange);
+  font-size: 0.9rem;
+}
+
+.notebook-divider {
+  border: 0;
+  border-top: 2px dashed #bbb;
+  margin: 25px 0;
+}
+
+/* Rule Stickers */
+.sticker {
+  border: 2px solid #000;
+  box-shadow: 3px 3px 0px #000;
+  position: absolute;
+  padding: 8px 12px;
+  border-radius: 4px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+}
+
+.sticker.rotated-right {
+  transform: rotate(8deg);
+  right: -5px;
+  top: 15px;
+}
+
+.sticker.rotated-left {
+  transform: rotate(-10deg);
+  right: 10px;
+  top: 10px;
+}
+
+.gpa-sticker {
+  background-color: var(--neon-yellow);
+}
+
+.high-gpa-sticker {
+  background-color: var(--neon-green);
+}
+
+.sticker-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sticker-val {
+  font-family: var(--font-marker);
+  font-size: 1.3rem;
+  margin: 2px 0;
+}
+
+.stars {
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  color: #ff5500;
+}
+
+.sticker-badge {
+  font-family: var(--font-typewriter);
+  font-size: 0.7rem;
+  font-weight: 700;
+  background-color: #000;
+  color: #fff;
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   6. Expandable Manila Folders (Research Experience)
+   ========================================================================== */
+.folders-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 15px;
+}
+
+.manila-folder {
+  position: relative;
+  background-color: var(--manila-base);
+  border: var(--hand-border);
+  box-shadow: 8px 8px 0px rgba(0,0,0,0.95);
+  border-radius: 0px 10px 10px 10px;
+  transition: transform 0.25s, box-shadow 0.25s;
+  overflow: visible;
+  /* Slight rotation wiggle */
+  transform: rotate(var(--fold-rotation, 0deg));
+}
+
+.manila-folder:nth-child(1) { --fold-rotation: -0.5deg; }
+.manila-folder:nth-child(2) { --fold-rotation: 1deg; }
+.manila-folder:nth-child(3) { --fold-rotation: -1deg; }
+
+/* The Fold Tab on Top */
+.folder-tab {
+  position: absolute;
+  top: -27px; /* Matches height of tab */
+  left: 0px;
+  height: 28px;
+  padding: 4px 18px;
+  border-top: var(--hand-border);
+  border-left: var(--hand-border);
+  border-right: var(--hand-border);
+  background-color: var(--manila-base);
+  border-radius: 6px 12px 0 0;
+  display: inline-flex;
+  align-items: center;
+  z-index: 1;
+}
+
+.pink-tab { background-color: var(--neon-pink); border-bottom: none; color: #fff;}
+.orange-tab { background-color: var(--neon-orange); border-bottom: none; color: #fff; margin-left: 120px; }
+.green-tab { background-color: var(--neon-green); border-bottom: none; color: #000; margin-left: 240px; }
+
+.tab-text {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* Folder Body Layout */
+.folder-body {
+  padding: 25px 25px 10px 25px;
+  max-height: 100px; /* Collapsed state */
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s;
+  position: relative;
+}
+
+.manila-folder.active .folder-body {
+  max-height: 600px; /* Expanded state */
+  background-color: #faf4e9;
+}
+
+.manila-folder:not(.active):hover {
+  transform: translateY(-5px) rotate(calc(var(--fold-rotation) * 1.5));
+  box-shadow: 10px 10px 0px rgba(0,0,0,0.95);
+}
+
+.folder-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* Rubber Stamps */
+.stamp {
+  font-family: var(--font-marker);
+  font-size: 0.95rem;
+  border: 3px double currentColor;
+  padding: 3px 8px;
+  border-radius: 4px;
+  transform: rotate(-10deg);
+  display: inline-block;
+}
+
+.stamp.urgent { color: #cc2200; transform: rotate(-12deg); }
+.stamp.approved { color: #008822; transform: rotate(8deg); }
+.stamp.secret { color: #8800bb; transform: rotate(-6deg); }
+
+.folder-meta {
+  font-size: 0.8rem;
+  color: #776655;
+  font-weight: 600;
+}
+
+.folder-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 8px;
+  color: #1a1a1a;
+  border-bottom: 2px solid rgba(0,0,0,0.1);
+  padding-bottom: 8px;
+}
+
+.folder-subtitle {
+  font-size: 0.85rem;
+  color: #7a6e61;
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+/* Highlight Pen mark */
+.marker-highlight {
+  display: inline;
+  background-color: var(--neon-pink);
+  color: #fff;
+  padding: 3px 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 2px;
+  box-shadow: 2px 2px 0px rgba(0,0,0,0.15);
+}
+
+.highlight-yellow { background-color: var(--neon-yellow); color: #000; }
+.highlight-cyan { background-color: var(--neon-blue); color: #fff; }
+
+.folder-bullets {
+  margin-top: 20px;
+  padding-left: 20px;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: #332211;
+}
+
+.folder-bullets li {
+  margin-bottom: 8px;
+}
+
+/* Coffee stain decoration */
+.coffee-stain {
+  position: absolute;
+  bottom: 10px;
+  right: 15px;
+  width: 90px;
+  height: 90px;
+  border: 4px solid rgba(139, 90, 43, 0.15);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.coffee-stain::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 10px;
+  width: 70px;
+  height: 70px;
+  border: 2px solid rgba(139, 90, 43, 0.08);
+  border-radius: 50%;
+}
+
+/* ==========================================================================
+   7. International Conference Flyer (Full Width Poster)
+   ========================================================================== */
+.conference-section {
+  background-color: var(--bg-cardboard);
+  border: var(--hand-border);
+  box-shadow: 10px 10px 0px rgba(0,0,0,0.95);
+  border-radius: 12px 6px 15px 8px/8px 15px 6px 12px;
+  padding: 40px 30px;
+  position: relative;
+  z-index: 3;
+  margin-bottom: 70px;
+  background-image: repeating-linear-gradient(45deg, #18181b 0px, #18181b 10px, #1c1c1f 10px, #1c1c1f 20px);
+}
+
+/* Tape on Corners */
+.tape {
+  position: absolute;
+  width: 110px;
+  height: 35px;
+  background-color: rgba(255, 235, 150, 0.7);
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+  border-left: 1px dashed rgba(0,0,0,0.1);
+  border-right: 1px dashed rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+.tape.top-left { top: -10px; left: -25px; transform: rotate(-35deg); }
+.tape.top-right { top: -10px; right: -25px; transform: rotate(35deg); }
+.tape.top-center { top: -15px; left: 50%; transform: translateX(-50%) rotate(2deg); width: 120px; }
+
+.push-pin {
+  font-size: 2.2rem;
+  filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.4));
+  position: absolute;
+  z-index: 10;
+}
+.top-center-pin { top: -20px; left: 50%; transform: translateX(-50%); }
+
+.flyer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flyer-main-header {
+  font-size: 2.6rem;
+  color: var(--neon-yellow);
+  text-shadow: 3px 3px 0px #000;
+  margin-bottom: 5px;
+  transform: rotate(-1deg);
+}
+
+.flyer-sub {
+  font-size: 1rem;
+  color: #bbb;
+  margin-bottom: 30px;
+}
+
+/* Pinned sheet itself */
+.flyer-paper-body {
+  background-color: #fff;
+  border: var(--hand-border);
+  box-shadow: 6px 6px 0px #000;
+  width: 100%;
+  max-width: 900px;
+  padding: 40px 35px;
+  transform: rotate(0.5deg);
+  border-radius: 4px;
+}
+
+.flyer-title {
+  font-size: 1.6rem;
+  color: #111;
+  text-align: center;
+  border-bottom: 2px dashed #000;
+  padding-bottom: 20px;
+  margin-bottom: 25px;
+  line-height: 1.35;
+}
+
+.flyer-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+@media (max-width: 768px) {
+  .flyer-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.flyer-block h4 {
+  font-family: var(--font-marker);
+  font-size: 1.15rem;
+  color: var(--neon-pink-dark);
+  margin-bottom: 12px;
+}
+
+.flyer-block ul {
+  list-style: none;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.flyer-block ul li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 10px;
+}
+
+.flyer-block ul li::before {
+  content: '⚡';
+  position: absolute;
+  left: 0;
+  color: var(--neon-yellow);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   8. Cork Bulletin Board (Skills & Interests with Draggable Items)
+   ========================================================================== */
+.bulletin-board {
+  margin-bottom: 70px;
+  position: relative;
+  z-index: 3;
+}
+
+.bulletin-wood-frame {
+  border: 15px solid #5a3c28; /* Sturdy wooden boundary */
+  box-shadow: 12px 12px 0px rgba(0,0,0,0.95), inset 3px 3px 10px rgba(0,0,0,0.6);
+  border-radius: 8px;
+}
+
+.bulletin-cork {
+  background-color: #cb9b6d; /* Warm cork board base */
+  background-image: 
+    radial-gradient(rgba(0,0,0,0.15) 15%, transparent 16%),
+    radial-gradient(rgba(0,0,0,0.15) 15%, transparent 16%);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+  min-height: 620px;
+  position: relative;
+  padding: 30px;
+  overflow: hidden;
+}
+
+.board-header {
+  text-align: center;
+  margin-bottom: 40px;
+  border-bottom: 2px dashed rgba(90, 60, 40, 0.4);
+  padding-bottom: 15px;
+}
+
+.board-title {
+  font-size: 2.2rem;
+  color: #3e2211;
+  text-shadow: 1px 1px 0px rgba(255,255,255,0.4);
+}
+
+.board-instructions {
+  font-size: 0.85rem;
+  color: #553311;
+  margin-top: 5px;
+  font-weight: 700;
+}
+
+/* Sticky notes visual models */
+.sticky-note {
+  background-color: #fff;
+  border: 2px solid #000;
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.85);
+  padding: 20px;
+  width: 260px;
+  position: relative;
+  border-radius: 2px;
+}
+
+.sticky-note.pink { background-color: var(--neon-pink); color: #fff; }
+.sticky-note.yellow { background-color: var(--neon-yellow); color: #000; }
+.sticky-note.green { background-color: var(--neon-green); color: #000; }
+.sticky-note.blue { background-color: var(--neon-blue); color: #fff; }
+
+.sticky-note h3 {
+  border-bottom: 2px solid rgba(0,0,0,0.15);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.sticky-note .bullets {
+  list-style: none;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.sticky-note .bullets li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 6px;
+}
+
+.sticky-note.pink .bullets li::before { content: '🌸'; position: absolute; left: 0; font-size: 0.85rem; }
+.sticky-note.yellow .bullets li::before { content: '⭐'; position: absolute; left: 0; font-size: 0.85rem; }
+.sticky-note.green .bullets li::before { content: '🌱'; position: absolute; left: 0; font-size: 0.85rem; }
+
+.large-text {
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  font-family: var(--font-typewriter);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 2px solid #000;
+  margin-top: 8px;
+}
+
+.green-badge {
+  background-color: var(--neon-green);
+  color: #000;
+  box-shadow: 2px 2px 0px #000;
+}
+
+.doodle-smile {
+  font-size: 2.2rem;
+  position: absolute;
+  bottom: 5px;
+  right: 15px;
+}
+
+/* Draggable Items mechanics */
+.draggable-item {
+  position: absolute;
+  z-index: 5;
+  cursor: grab;
+  user-select: none;
+  transition: box-shadow 0.15s, transform 0.15s;
+  transform: rotate(var(--rotation)) scale(1);
+}
+
+.draggable-item:active {
+  cursor: grabbing;
+  z-index: 999;
+  box-shadow: 12px 12px 15px rgba(0,0,0,0.5);
+  transform: rotate(calc(var(--rotation) + 2deg)) scale(1.05);
+}
+
+.pin {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.6rem;
+  z-index: 10;
+  filter: drop-shadow(1px 2px 1px rgba(0,0,0,0.3));
+}
+
+/* Coffee Cup sticker */
+.sticker-coffee {
+  background-color: #fff;
+  border: 3px solid #000;
+  border-radius: 50%;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 4px 4px 0 #000;
+  padding: 5px;
+}
+
+.coffee-mug-graphic {
+  font-size: 2rem;
+}
+
+.sticker-coffee .label {
+  font-size: 0.55rem;
+  font-weight: 800;
+  text-align: center;
+  color: #000;
+  margin-top: 2px;
+}
+
+/* Arrow sticker */
+.sticker-arrow {
+  font-size: 3rem;
+  color: var(--neon-orange);
+  filter: drop-shadow(3px 3px 0px #000);
+}
+
+/* Star stickers */
+.sticker-star {
+  font-size: 3.5rem;
+  filter: drop-shadow(4px 4px 0px #000);
+  animation: starTwinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes starTwinkle {
+  0% { transform: rotate(var(--rotation)) scale(0.95); }
+  100% { transform: rotate(calc(var(--rotation) + 5deg)) scale(1.08); }
+}
+
+/* Chart cutout sticker */
+.chart-cutout {
+  background-color: #fbfbf6;
+  border: 2px solid #000;
+  box-shadow: 4px 4px 0px #000;
+  padding: 10px 15px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 140px;
+}
+
+.caption {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-top: 5px;
+  color: #111;
+}
+
+/* Mobile optimizations for corkboard */
+@media (max-width: 768px) {
+  .bulletin-cork {
+    min-height: 1000px;
+  }
+  .draggable-item {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    margin: 20px auto !important;
+    display: block;
+    width: 90% !important;
+    max-width: 280px;
+    transform: rotate(1deg) !important;
+  }
+  .sticker-coffee, .sticker-arrow, .sticker-star, .chart-cutout {
+    display: none !important; /* Hide small clutter on mobile touch screens */
+  }
+}
+
+/* ==========================================================================
+   9. Footer / Desk Edge
+   ========================================================================== */
+.desk-footer {
+  margin-top: 80px;
+  text-align: center;
+  position: relative;
+  z-index: 3;
+}
+
+.footer-divider-line {
+  height: 4px;
+  background-color: #000;
+  border-radius: 2px;
+  margin-bottom: 20px;
+  background-image: repeating-linear-gradient(90deg, #000 0px, #000 15px, transparent 15px, transparent 25px);
+}
+
+.footer-content {
+  color: #777;
+  font-size: 1.1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.signature {
+  font-size: 1.6rem;
+  color: var(--neon-orange);
+}
+
+.divider-dot {
+  font-size: 1.2rem;
+  color: #444;
+}
+
+/* Text styles helper */
+.text-light {
+  color: #eeeeee;
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
